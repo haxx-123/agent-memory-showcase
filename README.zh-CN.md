@@ -6,6 +6,8 @@
 
 这是 `agent-memory` 的公开展示仓库。源码与桌面安装包暂不公开；它与 [Prism](https://github.com/haxx-123/prism-showcase)、[agent-relay](https://github.com/haxx-123/agent-relay-showcase) 配套运行在本机，让 Claude Code、Antigravity、Codex、Cursor 在大型演进代码库里共享长期架构约束、用户拍板的规矩与历史踩坑记录。
 
+![agent-memory 桌面端：分层预算、Markdown 依赖图与右侧节点详情](assets/graph-view.png)
+
 ## 解决什么问题
 
 普通 Markdown 记忆文件在项目变大后会稳定地失效：智能体改核心代码前忘了先读管它的规矩；上下文一压缩，最关键的架构底线被悄悄挤丢；智能体把自己的偏好写进文件冒充“用户定死的要求”；同一类错在不同会话里反复犯，却没人把零散返工攒成根因排查。
@@ -42,6 +44,18 @@ MCP 工具集里完全不提供自批、撤销、降档、修改审批模式或�
 
 **桌面端纯内存会话防本机令牌泄露。**
 Windows 桌面控制台跑在 Electron 非持久化内存分区（`ui`）里，对接只监听 `127.0.0.1`、带每次启动随机令牌和 `Host`/`Origin` 校验的守护进程。令牌绝不写入磁盘配置或日志，避免本机其他编码智能体翻磁盘读走令牌替自己审批提案。
+
+## 控制台截图
+
+| 三栏并排双维审批 | 犯错账本与修复观察期 |
+| :---: | :---: |
+| ![三栏并排双维审批](assets/approvals.png) | ![犯错账本与修复观察期](assets/incidents.png) |
+
+| 代码分类与容错档覆盖 |
+| :---: |
+| ![代码分类与容错档覆盖](assets/codemap.png) |
+
+*以上画面截取自内置静态演示模式（`?mock=1&static=1`），均为虚构样例数据。*
 
 ## 开发方式
 

@@ -6,6 +6,8 @@ Governed, Git-native project memory for coding agents: deterministic Markdown de
 
 This is the public showcase repository for `agent-memory`. Source code and desktop installers stay private; it runs locally alongside [Prism](https://github.com/haxx-123/prism-showcase) and [agent-relay](https://github.com/haxx-123/agent-relay-showcase) to keep long-lived architecture rules, user decisions, and recurring engineering mistakes enforceable across Claude Code, Antigravity, Codex, and Cursor.
 
+![agent-memory dependency DAG, layer budgets, and node governance inspector](assets/graph-view.png)
+
 ## What problem it solves
 
 Plain Markdown memory files fail in predictable ways as a codebase grows: agents forget to read the rule that governs a critical file before editing it; context compaction silently drops architectural invariants; agents quietly promote their own preferences to "user-mandated" rules; and the same class of mistake repeats across sessions with no feedback loop to fix the root cause.
@@ -42,6 +44,18 @@ Mistakes from user corrections, blind-review reports, and post-commit self-check
 
 **Token isolation in the desktop shell.**
 The Electron console runs inside an in-memory Chromium session partition (`ui`, non-persistent) and talks to a `127.0.0.1` daemon protected by a per-run random token plus `Host`/`Origin` validation. Because the token is never written to browser profile files or logs, another local agent cannot read it off disk and approve its own proposals.
+
+## Console screens
+
+| Three-column two-axis approval | Recurring-incident ledger & fix observation |
+| :---: | :---: |
+| ![Three-column approval dialog](assets/approvals.png) | ![Recurring incident ledger](assets/incidents.png) |
+
+| Code-map coverage & fault tiers |
+| :---: |
+| ![Code-map fault tiers](assets/codemap.png) |
+
+*The desktop console UI is in Chinese. All screens use the built-in static demo dataset (`?mock=1&static=1`).*
 
 ## How it is built
 
